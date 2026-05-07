@@ -1,0 +1,22 @@
+# ScheduleAmountOneOf
+
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**num1** | **number** |  | [optional] [default to undefined]
+**num2** | **number** |  | [optional] [default to undefined]
+
+## Example
+
+```typescript
+import { ScheduleAmountOneOf } from '@ky1vistar/actual-http-api-client';
+
+const instance: ScheduleAmountOneOf = {
+    num1,
+    num2,
+};
+```
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **string** |  | [optional] [default to undefined]
-**name** | **number** |  | [default to undefined]
+**name** | **string** |  | [default to undefined]
 **is_income** | **boolean** |  | [optional] [default to undefined]
 **hidden** | **boolean** |  | [optional] [default to undefined]
 **categories** | [**Array&lt;Category&gt;**](Category.md) |  | [optional] [default to undefined]

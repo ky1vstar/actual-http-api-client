@@ -4,7 +4,8 @@ All URIs are relative to *http://localhost:5007/v1*
 
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
-|[**budgetsBudgetSyncIdAccountsAccountIdBalanceGet**](#budgetsbudgetsyncidaccountsaccountidbalanceget) | **GET** /budgets/{budgetSyncId}/accounts/{accountId}/balance | Returns account balance|
+|[**budgetsBudgetSyncIdAccountsAccountIdBalanceGet**](#budgetsbudgetsyncidaccountsaccountidbalanceget) | **GET** /budgets/{budgetSyncId}/accounts/{accountId}/balance | Gets the balance for an account. If a cutoff is given, it gives the account balance as of that date. If no cutoff is given, it uses the current date as the cutoff.|
+|[**budgetsBudgetSyncIdAccountsAccountIdBalancehistoryGet**](#budgetsbudgetsyncidaccountsaccountidbalancehistoryget) | **GET** /budgets/{budgetSyncId}/accounts/{accountId}/balancehistory | Gets the balance history for an account, from start to end date, with daily granularity. Until date is optional, defaults to today.|
 |[**budgetsBudgetSyncIdAccountsAccountIdBanksyncPost**](#budgetsbudgetsyncidaccountsaccountidbanksyncpost) | **POST** /budgets/{budgetSyncId}/accounts/{accountId}/banksync | Triggers a bank sync for a specific account|
 |[**budgetsBudgetSyncIdAccountsAccountIdClosePut**](#budgetsbudgetsyncidaccountsaccountidcloseput) | **PUT** /budgets/{budgetSyncId}/accounts/{accountId}/close | Closes an account|
 |[**budgetsBudgetSyncIdAccountsAccountIdDelete**](#budgetsbudgetsyncidaccountsaccountiddelete) | **DELETE** /budgets/{budgetSyncId}/accounts/{accountId} | Deletes an account|
@@ -32,11 +33,13 @@ const apiInstance = new AccountsApi(configuration);
 
 let budgetSyncId: string; //This is the Synchronization ID from Actual Budget → Settings → Show advanced settings → Sync ID (default to undefined)
 let accountId: string; //Account id (default to undefined)
+let cutoffDate: string; //Account balance cutoff date. Example 2023-08-01 (optional) (default to undefined)
 let budgetEncryptionPassword: string; //Optional encryption password for end-to-end encrypted budgets. Only needed in the first interaction with the encrypted budget, subsequent requests don\'t need to provide this value (optional) (default to undefined)
 
 const { status, data } = await apiInstance.budgetsBudgetSyncIdAccountsAccountIdBalanceGet(
     budgetSyncId,
     accountId,
+    cutoffDate,
     budgetEncryptionPassword
 );
 ```
@@ -47,6 +50,71 @@ const { status, data } = await apiInstance.budgetsBudgetSyncIdAccountsAccountIdB
 |------------- | ------------- | ------------- | -------------|
 | **budgetSyncId** | [**string**] | This is the Synchronization ID from Actual Budget → Settings → Show advanced settings → Sync ID | defaults to undefined|
 | **accountId** | [**string**] | Account id | defaults to undefined|
+| **cutoffDate** | [**string**] | Account balance cutoff date. Example 2023-08-01 | (optional) defaults to undefined|
+| **budgetEncryptionPassword** | [**string**] | Optional encryption password for end-to-end encrypted budgets. Only needed in the first interaction with the encrypted budget, subsequent requests don\&#39;t need to provide this value | (optional) defaults to undefined|
+
+
+### Return type
+
+**BudgetsBudgetSyncIdAccountsAccountIdBalanceGet200Response**
+
+### Authorization
+
+[apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Account balance |  -  |
+|**404** | Resource not found |  -  |
+|**500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **budgetsBudgetSyncIdAccountsAccountIdBalancehistoryGet**
+> BudgetsBudgetSyncIdAccountsAccountIdBalanceGet200Response budgetsBudgetSyncIdAccountsAccountIdBalancehistoryGet()
+
+
+### Example
+
+```typescript
+import {
+    AccountsApi,
+    Configuration
+} from '@ky1vistar/actual-http-api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AccountsApi(configuration);
+
+let budgetSyncId: string; //This is the Synchronization ID from Actual Budget → Settings → Show advanced settings → Sync ID (default to undefined)
+let accountId: string; //Account id (default to undefined)
+let sinceDate: string; //Starting date. Example 2023-08-01 (default to undefined)
+let untilDate: string; //End date. Example 2023-08-31 (optional) (default to undefined)
+let budgetEncryptionPassword: string; //Optional encryption password for end-to-end encrypted budgets. Only needed in the first interaction with the encrypted budget, subsequent requests don\'t need to provide this value (optional) (default to undefined)
+
+const { status, data } = await apiInstance.budgetsBudgetSyncIdAccountsAccountIdBalancehistoryGet(
+    budgetSyncId,
+    accountId,
+    sinceDate,
+    untilDate,
+    budgetEncryptionPassword
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **budgetSyncId** | [**string**] | This is the Synchronization ID from Actual Budget → Settings → Show advanced settings → Sync ID | defaults to undefined|
+| **accountId** | [**string**] | Account id | defaults to undefined|
+| **sinceDate** | [**string**] | Starting date. Example 2023-08-01 | defaults to undefined|
+| **untilDate** | [**string**] | End date. Example 2023-08-31 | (optional) defaults to undefined|
 | **budgetEncryptionPassword** | [**string**] | Optional encryption password for end-to-end encrypted budgets. Only needed in the first interaction with the encrypted budget, subsequent requests don\&#39;t need to provide this value | (optional) defaults to undefined|
 
 

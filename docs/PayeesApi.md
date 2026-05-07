@@ -5,6 +5,7 @@ All URIs are relative to *http://localhost:5007/v1*
 |Method | HTTP request | Description|
 |------------- | ------------- | -------------|
 |[**budgetsBudgetSyncIdPayeesGet**](#budgetsbudgetsyncidpayeesget) | **GET** /budgets/{budgetSyncId}/payees | Returns list of payees|
+|[**budgetsBudgetSyncIdPayeesMergePost**](#budgetsbudgetsyncidpayeesmergepost) | **POST** /budgets/{budgetSyncId}/payees/merge | Merges payees|
 |[**budgetsBudgetSyncIdPayeesPayeeIdDelete**](#budgetsbudgetsyncidpayeespayeeiddelete) | **DELETE** /budgets/{budgetSyncId}/payees/{payeeId} | Deletes a payee|
 |[**budgetsBudgetSyncIdPayeesPayeeIdGet**](#budgetsbudgetsyncidpayeespayeeidget) | **GET** /budgets/{budgetSyncId}/payees/{payeeId} | Returns a payee|
 |[**budgetsBudgetSyncIdPayeesPayeeIdPatch**](#budgetsbudgetsyncidpayeespayeeidpatch) | **PATCH** /budgets/{budgetSyncId}/payees/{payeeId} | Updates a payee|
@@ -61,6 +62,66 @@ const { status, data } = await apiInstance.budgetsBudgetSyncIdPayeesGet(
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 |**200** | The list of payees |  -  |
+|**404** | Resource not found |  -  |
+|**500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **budgetsBudgetSyncIdPayeesMergePost**
+> GeneralResponseMessage budgetsBudgetSyncIdPayeesMergePost(budgetsBudgetSyncIdPayeesMergePostRequest)
+
+
+### Example
+
+```typescript
+import {
+    PayeesApi,
+    Configuration,
+    BudgetsBudgetSyncIdPayeesMergePostRequest
+} from '@ky1vistar/actual-http-api-client';
+
+const configuration = new Configuration();
+const apiInstance = new PayeesApi(configuration);
+
+let budgetSyncId: string; //This is the Synchronization ID from Actual Budget → Settings → Show advanced settings → Sync ID (default to undefined)
+let budgetsBudgetSyncIdPayeesMergePostRequest: BudgetsBudgetSyncIdPayeesMergePostRequest; //
+let budgetEncryptionPassword: string; //Optional encryption password for end-to-end encrypted budgets. Only needed in the first interaction with the encrypted budget, subsequent requests don\'t need to provide this value (optional) (default to undefined)
+
+const { status, data } = await apiInstance.budgetsBudgetSyncIdPayeesMergePost(
+    budgetSyncId,
+    budgetsBudgetSyncIdPayeesMergePostRequest,
+    budgetEncryptionPassword
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **budgetsBudgetSyncIdPayeesMergePostRequest** | **BudgetsBudgetSyncIdPayeesMergePostRequest**|  | |
+| **budgetSyncId** | [**string**] | This is the Synchronization ID from Actual Budget → Settings → Show advanced settings → Sync ID | defaults to undefined|
+| **budgetEncryptionPassword** | [**string**] | Optional encryption password for end-to-end encrypted budgets. Only needed in the first interaction with the encrypted budget, subsequent requests don\&#39;t need to provide this value | (optional) defaults to undefined|
+
+
+### Return type
+
+**GeneralResponseMessage**
+
+### Authorization
+
+[apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Payees merged |  -  |
+|**400** | Invalid input |  -  |
 |**404** | Resource not found |  -  |
 |**500** | Internal server error |  -  |
 

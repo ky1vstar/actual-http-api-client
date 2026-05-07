@@ -8,6 +8,7 @@ All URIs are relative to *http://localhost:5007/v1*
 |[**budgetsBudgetSyncIdAccountsAccountIdTransactionsGet**](#budgetsbudgetsyncidaccountsaccountidtransactionsget) | **GET** /budgets/{budgetSyncId}/accounts/{accountId}/transactions | Returns list of transactions for an account|
 |[**budgetsBudgetSyncIdAccountsAccountIdTransactionsImportPost**](#budgetsbudgetsyncidaccountsaccountidtransactionsimportpost) | **POST** /budgets/{budgetSyncId}/accounts/{accountId}/transactions/import | Imports a list of transactions|
 |[**budgetsBudgetSyncIdAccountsAccountIdTransactionsPost**](#budgetsbudgetsyncidaccountsaccountidtransactionspost) | **POST** /budgets/{budgetSyncId}/accounts/{accountId}/transactions | Creates a transaction|
+|[**budgetsBudgetSyncIdTransactionsBatchDelete**](#budgetsbudgetsyncidtransactionsbatchdelete) | **DELETE** /budgets/{budgetSyncId}/transactions/batch | Deletes a set of transactions using the transaction ids|
 |[**budgetsBudgetSyncIdTransactionsTransactionIdDelete**](#budgetsbudgetsyncidtransactionstransactioniddelete) | **DELETE** /budgets/{budgetSyncId}/transactions/{transactionId} | Deletes a transaction|
 |[**budgetsBudgetSyncIdTransactionsTransactionIdPatch**](#budgetsbudgetsyncidtransactionstransactionidpatch) | **PATCH** /budgets/{budgetSyncId}/transactions/{transactionId} | Updates a transaction|
 
@@ -268,6 +269,65 @@ const { status, data } = await apiInstance.budgetsBudgetSyncIdAccountsAccountIdT
 |-------------|-------------|------------------|
 |**200** | ok |  -  |
 |**400** | Invalid input |  -  |
+|**404** | Resource not found |  -  |
+|**500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **budgetsBudgetSyncIdTransactionsBatchDelete**
+> GeneralResponseMessage budgetsBudgetSyncIdTransactionsBatchDelete(budgetsBudgetSyncIdTransactionsBatchDeleteRequest)
+
+
+### Example
+
+```typescript
+import {
+    TransactionsApi,
+    Configuration,
+    BudgetsBudgetSyncIdTransactionsBatchDeleteRequest
+} from '@ky1vistar/actual-http-api-client';
+
+const configuration = new Configuration();
+const apiInstance = new TransactionsApi(configuration);
+
+let budgetSyncId: string; //This is the Synchronization ID from Actual Budget → Settings → Show advanced settings → Sync ID (default to undefined)
+let budgetsBudgetSyncIdTransactionsBatchDeleteRequest: BudgetsBudgetSyncIdTransactionsBatchDeleteRequest; //
+let budgetEncryptionPassword: string; //Optional encryption password for end-to-end encrypted budgets. Only needed in the first interaction with the encrypted budget, subsequent requests don\'t need to provide this value (optional) (default to undefined)
+
+const { status, data } = await apiInstance.budgetsBudgetSyncIdTransactionsBatchDelete(
+    budgetSyncId,
+    budgetsBudgetSyncIdTransactionsBatchDeleteRequest,
+    budgetEncryptionPassword
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **budgetsBudgetSyncIdTransactionsBatchDeleteRequest** | **BudgetsBudgetSyncIdTransactionsBatchDeleteRequest**|  | |
+| **budgetSyncId** | [**string**] | This is the Synchronization ID from Actual Budget → Settings → Show advanced settings → Sync ID | defaults to undefined|
+| **budgetEncryptionPassword** | [**string**] | Optional encryption password for end-to-end encrypted budgets. Only needed in the first interaction with the encrypted budget, subsequent requests don\&#39;t need to provide this value | (optional) defaults to undefined|
+
+
+### Return type
+
+**GeneralResponseMessage**
+
+### Authorization
+
+[apiKey](../README.md#apiKey)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | Transactions deleted |  -  |
 |**404** | Resource not found |  -  |
 |**500** | Internal server error |  -  |
 
